@@ -1,0 +1,20 @@
+package com.dj.mall.ware.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.dj.mall.common.utils.PageUtils;
+import com.dj.mall.ware.entity.WareSkuEntity;
+
+import java.util.Map;
+
+/**
+ * 商品库存
+ *
+ * @author jn
+ * @email 1113049408@qq.com
+ * @date 2023-10-04 21:18:34
+ */
+public interface WareSkuService extends IService<WareSkuEntity> {
+
+    PageUtils queryPage(Map<String, Object> params);
+}
+
