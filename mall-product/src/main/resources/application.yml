@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    username: root
+    password: dhw
+    url: jdbc:mysql://47.97.36.25:3306/mall_pms
+    driver-class-name: com.mysql.jdbc.Driver
+mybatis-plus:
+#  映射文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+#      主键自增
