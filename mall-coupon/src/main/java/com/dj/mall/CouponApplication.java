@@ -1,11 +1,13 @@
-package com.dj.mall.coupon;
+package com.dj.mall;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 /**
  * @author jiangnan
  */
+@EnableDiscoveryClient
 @SpringBootApplication
 public class CouponApplication {
 

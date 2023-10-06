@@ -3,9 +3,16 @@ spring:
     username: root
     password: dhw
     url: jdbc:mysql://47.97.36.25:3306/mall_pms
-    driver-class-name: com.mysql.jdbc.Driver
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  application:
+    name: mall-product
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.97.36.25:8848
+
 mybatis-plus:
-#  映射文件位置
+  #  映射文件位置
   mapper-locations: classpath*:/mapper/**/*.xml
   global-config:
     db-config:
