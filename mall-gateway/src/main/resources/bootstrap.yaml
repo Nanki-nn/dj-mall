@@ -1,0 +1,9 @@
+#读取配置中心的配置，在配置中心为每个分组创建各自的命名空间
+spring:
+  application:
+    name: mall-gateway
+  cloud:
+    nacos:
+      config:
+        server-addr: 47.97.36.25:8848
+        file-extension: yaml

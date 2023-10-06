@@ -18,6 +18,7 @@
         <module>mall-ware</module>
         <module>renren-fast</module>
         <module>renren-generator</module>
+        <module>mall-gateway</module>
     </modules>
 
     <!--  这里的属性会被子模块继承  -->
