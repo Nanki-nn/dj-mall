@@ -8,7 +8,7 @@ package com.dj.mall.common.xss; /**
 
 
 
-import com.zsy.common.utils.RRException;
+import com.dj.mall.common.utils.RRException;
 import org.apache.commons.lang.StringUtils;
 
 /**

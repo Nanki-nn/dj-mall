@@ -6,7 +6,7 @@
  * 版权所有，侵权必究！
  */
 
-package com.zsy.common.utils;
+package com.dj.mall.common.utils;
 
 /**
  * 自定义异常
