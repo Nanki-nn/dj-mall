@@ -17,7 +17,12 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
 #      主键自增
+logging:
+  level:
+    com.bigdata.gulimall.product: debug
 
 server:
   port: 7004

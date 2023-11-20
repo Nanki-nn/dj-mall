@@ -10,15 +10,24 @@ spring:
         #Query A 参数有A就行，Query B,C 参数B的值为C即可
         #实现针对于“http://localhost:88/hello?url=baidu”，转发到“https://www.baidu.com/hello”，
         #针对于“http://localhost:88/hello?url=qq”的请求，转发到“https://www.qq.com/hello”
-        - id: baidu_route
-          uri: https://www.baidu.com
-          predicates:
-            - Query=url,baidu
 
-        - id: github_route
-          uri: https://www.github.com
+        # 商品服务
+        - id: product_route
+          uri: lb://mall-product
           predicates:
-            - Query=url,github
+            - Path=/api/product/**
+          filters:
+            - RewritePath=/api/(?<segment>.*),/$\{segment}
+
+
+        # 人人后台
+        - id: admin_route
+          uri: lb://renren-fast
+          predicates:
+            - Path=/api/**
+          filters:
+            - RewritePath=/api/(?<segment>.*),/renren-fast/$\{segment}
+
 
 server:
   port: 88

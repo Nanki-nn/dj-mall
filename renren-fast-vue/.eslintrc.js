@@ -10,13 +10,14 @@ module.exports = {
     browser: true,
   },
   // https://github.com/standard/standard/blob/master/docs/RULES-en.md
-  extends: 'standard',
+  // extends: 'standard',
   // required to lint *.vue files
   plugins: [
     'html'
   ],
   // add your custom rules here
   rules: {
+    'no-irregular-whitespace': 'off',
     // allow async-await
     'generator-star-spacing': 'off',
     // allow debugger during development
