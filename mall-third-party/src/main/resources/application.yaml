@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.97.36.25:8848
+    alicloud:
+      access-key: LTAI5tLrzUZ88Dx1xQ6Hk5Ca
+      secret-key: qsgAx0IedIo0hDHUhRsM2jM3bb6C9a
+      oss:
+        endpoint: oss-cn-hangzhou.aliyuncs.com
+        bucket: dj-mall
+
+  application:
+    name: mall-third-party
+
+server:
+  port: 30000
