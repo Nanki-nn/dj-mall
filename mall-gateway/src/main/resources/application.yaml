@@ -27,7 +27,15 @@ spring:
           filters:
             - RewritePath=/api/third-party/(?<segment>.*),/$\{segment}
 
-        # 人人后台
+        # 仓库
+        - id: ware_route
+          uri: lb://mall-ware
+          predicates:
+            - Path=/api/ware/**
+          filters:
+            - RewritePath=/api/(?<segment>.*),/$\{segment}
+
+            # 人人后台
         - id: admin_route
           uri: lb://renren-fast
           predicates:

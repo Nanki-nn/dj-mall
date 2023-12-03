@@ -10,6 +10,8 @@ spring:
     nacos:
       discovery:
         server-addr: 47.97.36.25:8848
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
 
 mybatis-plus:
   #  映射文件位置
@@ -21,3 +23,7 @@ mybatis-plus:
 
 server:
   port: 7005
+
+logging:
+   level:
+     com.dj: debug
