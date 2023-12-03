@@ -10,8 +10,14 @@ spring:
     nacos:
       discovery:
         server-addr: 47.97.36.25:8848
+  # jackson时间格式化
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
 
 mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #这个是可以打印sql、参数、查询结果的,只会打印到控制台不会输出到日志文件中
   #  映射文件位置
   mapper-locations: classpath*:/mapper/**/*.xml
   global-config:
@@ -22,7 +28,16 @@ mybatis-plus:
 #      主键自增
 logging:
   level:
-    com.bigdata.gulimall.product: debug
+    # 设置com.kuantstudy.log包下的日志级别是 info
+    com.dj.mall.product.controller.log: debug
 
+feign:
+  hystrix:
+    enabled: true  #是否开启熔断策略
+  client:
+    config:
+      default:
+        connectTimeout: 400000
+        readTimeout: 400000
 server:
   port: 7004

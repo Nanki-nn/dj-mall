@@ -5,5 +5,5 @@ package com.dj.mall.common.valid;
  * @version 1.0
  * @date 2023/11/25
  */
-public class UpdateGroup {
+public interface UpdateGroup {
 }

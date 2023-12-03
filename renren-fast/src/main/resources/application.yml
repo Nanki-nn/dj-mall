@@ -3,9 +3,9 @@ server:
   tomcat:
     uri-encoding: UTF-8
     threads:
-      max: 1000
-      min-spare: 30
-    connection-timeout: 5000ms
+      max: 10000
+      min-spare: 300
+    connection-timeout: 50000ms
   port: 8080
   servlet:
     context-path: /renren-fast
