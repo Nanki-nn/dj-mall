@@ -1,6 +1,7 @@
 package com.dj.mall.product.entity;
 
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.io.Serializable;
@@ -31,8 +32,6 @@ public class BrandEntity implements Serializable {
 	 */
 //	@NotNull(message = "修改必须指定品牌id", groups = {UpdateGroup.class})
 //	@Null(message = "新增不能指定id", groups = {AddGroup.class})
-	@NotNull(message = "修改必须指定品牌id")
-	@Null(message = "新增不能指定id")
 	@TableId
 	private Long brandId;
 	/**
@@ -59,6 +58,7 @@ public class BrandEntity implements Serializable {
 //	@Pattern()
 	@NotNull(groups = {AddGroup.class, UpdateStatusGroup.class})
 	@ListValue(vals = {0, 1}, groups = {AddGroup.class, UpdateStatusGroup.class})
+	@TableLogic(value = "1", delval = "0")
 	private Integer showStatus;
 	/**
 	 * 检索首字母

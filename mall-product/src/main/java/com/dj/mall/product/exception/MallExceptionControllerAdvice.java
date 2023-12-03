@@ -15,6 +15,8 @@ import java.util.Map;
  * @version 1.0
  * @date 2023/11/25
  */
+//@ResponseBody
+//@ControllerAdvice(basePackages = "com.zsy.product.controller")
 @RestControllerAdvice(basePackages = "com.dj.mall.product.controller")
 public class MallExceptionControllerAdvice {
 
