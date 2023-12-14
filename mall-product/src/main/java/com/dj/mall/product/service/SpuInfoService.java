@@ -2,6 +2,7 @@ package com.dj.mall.product.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.dj.mall.common.utils.PageUtils;
+import com.dj.mall.common.utils.R;
 import com.dj.mall.product.entity.SpuInfoEntity;
 import com.dj.mall.product.vo.SpuSaveVo;
 
@@ -21,5 +22,10 @@ public interface SpuInfoService extends IService<SpuInfoEntity> {
     void saveSpuInfo(SpuSaveVo spuSaveVo);
 
     PageUtils queryPageByCondition(Map<String, Object> params);
+
+    /**
+     * 商品上架：将所属的sku信息保存到elasticsearch中
+     */
+    R up(Long spuId);
 }
 

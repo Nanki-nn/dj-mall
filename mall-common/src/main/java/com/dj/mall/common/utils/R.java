@@ -20,9 +20,8 @@ public class R extends HashMap<String, Object> {
 		return this;
 	}
 
-	//利用fastjson进行反序列化
-	public <T> T getData(TypeReference<T> typeReference) {
-		Object data = get("data");	//默认是map
+	public <T> T  getData(TypeReference<T> typeReference) {
+		Object data = get("data");
 		String jsonString = JSON.toJSONString(data);
 		T t = JSON.parseObject(jsonString, typeReference);
 		return t;

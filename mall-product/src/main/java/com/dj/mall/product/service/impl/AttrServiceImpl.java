@@ -234,4 +234,12 @@ public class AttrServiceImpl extends ServiceImpl<AttrDao, AttrEntity> implements
         return new PageUtils(page);
     }
 
+    /**
+     * 获取可用于检索的规格参数
+     */
+    @Override
+    public List<Long> getSearchAttr(List<Long> productAttrIds) {
+        List<Long> searchIds=baseMapper.getSearchAttr(productAttrIds);
+        return searchIds;
+    }
 }

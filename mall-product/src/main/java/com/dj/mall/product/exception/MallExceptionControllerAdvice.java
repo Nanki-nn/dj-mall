@@ -35,7 +35,7 @@ public class MallExceptionControllerAdvice {
     //处理全局异常
     @ExceptionHandler(value = Throwable.class)
     public R handleException(Throwable throwable){
-        return R.error(BizCodeEnum.UNKNOW_EXEPTION.getCode(), BizCodeEnum.UNKNOW_EXEPTION.getMsg());
+        return R.error(BizCodeEnum.UNKNOW_EXEPTION.getCode(), throwable.getMessage());
     }
 
 }

@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: mall-search
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.97.36.25:8848
+
+server:
+  port: 12000

@@ -34,5 +34,10 @@ public interface AttrService extends IService<AttrEntity> {
     void deleteRelation(AttrGroupRelationVo[] vos);
 
     PageUtils getNoRelationAttr(Map<String, Object> params, Long attrgroupId);
+
+    /**
+     * 获取可用于检索的规格参数
+     */
+    List<Long> getSearchAttr(List<Long> productAttrIds);
 }
 

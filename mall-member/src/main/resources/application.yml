@@ -20,4 +20,4 @@ mybatis-plus:
 #      主键自增
 
 server:
-  port: 7002
+  port: 7007

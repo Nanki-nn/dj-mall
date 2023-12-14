@@ -15,6 +15,7 @@
         <module>mall-coupon</module>
         <module>mall-order</module>
         <module>mall-product</module>
+        <module>mall-search</module>
         <module>mall-ware</module>
         <module>renren-fast</module>
         <module>renren-generator</module>
@@ -34,6 +35,7 @@
         <commons.lang.version>2.6</commons.lang.version>
         <spring.boot.version>2.4.3</spring.boot.version>
         <spring-cloud.version>2020.0.1</spring-cloud.version>
+        <elasticsearch.version>7.4.2</elasticsearch.version>
     </properties>
     <!--  子模块继承父模块之后，提供作用：锁定版本 + 子模块不用再写 version  -->
     <dependencyManagement>
@@ -87,7 +89,23 @@
                 <groupId>com.dj.mall</groupId>
                 <artifactId>mall-common</artifactId>
                 <version>0.0.1-SNAPSHOT</version>
+            </dependency>
 
+            <!-- 重写覆盖 spring-boot-dependencies 中的依赖版本  -->
+            <dependency>
+                <groupId>org.elasticsearch.client</groupId>
+                <artifactId>elasticsearch-rest-high-level-client</artifactId>
+                <version>${elasticsearch.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.elasticsearch</groupId>
+                <artifactId>elasticsearch</artifactId>
+                <version>${elasticsearch.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.elasticsearch.client</groupId>
+                <artifactId>elasticsearch-rest-client</artifactId>
+                <version>${elasticsearch.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

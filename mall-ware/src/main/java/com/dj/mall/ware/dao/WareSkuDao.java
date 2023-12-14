@@ -16,10 +16,11 @@ import org.apache.ibatis.annotations.Param;
 public interface WareSkuDao extends BaseMapper<WareSkuEntity> {
     /**
      * 添加入库信息
-     * @param skuId
-     * @param wareId
-     * @param skuNum
      */
     void addStock(@Param("skuId") Long skuId, @Param("wareId") Long wareId, @Param("skuNum") Integer skuNum);
 
+    /**
+     * 通过skuId获取剩余库存：库存量-锁定库存量
+     */
+    Long getStock(Long skuId);
 }

@@ -1,14 +1,12 @@
 package com.dj.mall.ware.controller;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
+import com.dj.mall.ware.vo.SkuHasStockVo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.dj.mall.ware.entity.WareSkuEntity;
 import com.dj.mall.ware.service.WareSkuService;
@@ -29,6 +27,15 @@ import com.dj.mall.common.utils.R;
 public class WareSkuController {
     @Autowired
     private WareSkuService wareSkuService;
+
+    /**
+     * 商品上架远程调用：通过skuId列表获取sku对应的库存信息
+     */
+    @PostMapping("/getSkusWareInfoBySkuIds")
+    public R getSkusWareInfoBySkuIds(@RequestBody List<Long> skuIds){
+        List<SkuHasStockVo> wareSkuEntities=wareSkuService.getSkusWareInfoBySkuIds(skuIds);
+        return R.ok().setData(wareSkuEntities);
+    }
 
     /**
      * 列表

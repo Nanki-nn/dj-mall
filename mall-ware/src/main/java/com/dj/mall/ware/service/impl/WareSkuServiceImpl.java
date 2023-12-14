@@ -10,12 +10,14 @@ import com.dj.mall.ware.dao.WareSkuDao;
 import com.dj.mall.ware.entity.WareSkuEntity;
 import com.dj.mall.ware.fegin.ProductFeignService;
 import com.dj.mall.ware.service.WareSkuService;
+import com.dj.mall.ware.vo.SkuHasStockVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 
 @Service("wareSkuService")
@@ -72,4 +74,20 @@ public class WareSkuServiceImpl extends ServiceImpl<WareSkuDao, WareSkuEntity> i
 
     }
 
+    /**
+     * 商品上架远程调用：通过skuId列表获取sku对应的库存信息
+     */
+    @Override
+    public List<SkuHasStockVo> getSkusWareInfoBySkuIds(List<Long> skuIds) {
+        List<SkuHasStockVo> collect = skuIds.stream().map(skuId -> {
+            SkuHasStockVo skuHasStockVo = new SkuHasStockVo();
+            //1.设置skuId
+            skuHasStockVo.setSkuId(skuId);
+            //2.通过skuId获取剩余库存：库存量-锁定库存量
+            Long count = baseMapper.getStock(skuId);
+            skuHasStockVo.setHasStock(count==null?false:count > 0);
+            return skuHasStockVo;
+        }).collect(Collectors.toList());
+        return collect;
+    }
 }

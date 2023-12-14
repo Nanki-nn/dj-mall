@@ -16,6 +16,11 @@
         <result property="catelogId" column="catelog_id"/>
         <result property="showDesc" column="show_desc"/>
     </resultMap>
-
-
+    <!-- 获取可用于检索的规格参数 -->
+    <select id="getSearchAttr" resultType="java.lang.Long">
+        SELECT attr_id FROM `pms_attr` WHERE search_type=1 And attr_id IN
+        <foreach collection="productAttrIds" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+    </select>
 </mapper>

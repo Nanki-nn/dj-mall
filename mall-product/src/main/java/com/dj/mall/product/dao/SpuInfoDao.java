@@ -3,6 +3,7 @@ package com.dj.mall.product.dao;
 import com.dj.mall.product.entity.SpuInfoEntity;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * spu信息
@@ -13,5 +14,9 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface SpuInfoDao extends BaseMapper<SpuInfoEntity> {
-	
+
+    /**
+     * 远程调用成功：修改商品状态为上架
+     */
+    void updateSpuStatus(@Param("spuId") Long spuId, @Param("code") Integer code);
 }
