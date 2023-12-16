@@ -3,6 +3,7 @@ package com.dj.mall.product.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.dj.mall.common.utils.PageUtils;
 import com.dj.mall.product.entity.CategoryEntity;
+import com.dj.mall.product.vo.Catelog2Vo;
 
 import java.util.List;
 import java.util.Map;
@@ -28,5 +29,16 @@ public interface CategoryService extends IService<CategoryEntity> {
     Long[] findCatelogPath(Long catelogId);
 
     void updateCascade(CategoryEntity category);
+
+    /**
+     * 查出所有的1级分类
+     */
+    List<CategoryEntity> getLevellCategorys();
+
+    /**
+     * 查出所有分类
+     */
+    Map<String, List<Catelog2Vo>> getCatalogJson();
+
 }
 
