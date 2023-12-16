@@ -33,7 +33,7 @@ public interface CategoryService extends IService<CategoryEntity> {
     /**
      * 查出所有的1级分类
      */
-    List<CategoryEntity> getLevellCategorys();
+    List<CategoryEntity> getLevel1Categorys();
 
     /**
      * 查出所有分类

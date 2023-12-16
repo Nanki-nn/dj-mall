@@ -29,7 +29,7 @@ public class IndexController {
     @GetMapping({"/", "/index.html"})
     public String indexPage(Model model) {
         //T0001、查出所有的1级分类
-        List<CategoryEntity> categoryEntities = categoryService.getLevellCategorys();
+        List<CategoryEntity> categoryEntities = categoryService.getLevel1Categorys();
         // 视图解析器进行拼串:
         //cLasspath:/templates/+返回值+.html
         model.addAttribute("categorys", categoryEntities);

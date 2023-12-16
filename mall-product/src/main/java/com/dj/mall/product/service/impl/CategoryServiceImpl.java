@@ -1,9 +1,21 @@
 package com.dj.mall.product.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dj.mall.common.utils.PageUtils;
+import com.dj.mall.common.utils.Query;
+import com.dj.mall.product.dao.CategoryDao;
+import com.dj.mall.product.entity.CategoryEntity;
 import com.dj.mall.product.service.CategoryBrandRelationService;
+import com.dj.mall.product.service.CategoryService;
 import com.dj.mall.product.vo.Catelog2Vo;
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -11,23 +23,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.dj.mall.common.utils.PageUtils;
-import com.dj.mall.common.utils.Query;
-
-import com.dj.mall.product.dao.CategoryDao;
-import com.dj.mall.product.entity.CategoryEntity;
-import com.dj.mall.product.service.CategoryService;
-import org.springframework.transaction.annotation.Transactional;
-
 
 @Service("categoryService")
 public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity> implements CategoryService {
 
     @Autowired
     CategoryBrandRelationService categoryBrandRelationService;
+
+    @Autowired
+    StringRedisTemplate redisTemplate;
+    @Autowired
+    RedissonClient redissonClient;
 
     @Override
     public PageUtils queryPage(Map<String, Object> params) {
@@ -85,15 +91,20 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryDao, CategoryEntity
     /**
      * 查出所有的1级分类
      */
+    @Cacheable(value = {"category"},key = "#root.method.name", sync = true)
     @Override
-    public List<CategoryEntity> getLevellCategorys() {
-        return baseMapper.selectList(new QueryWrapper<CategoryEntity>().eq("parent_cid", 0));
+    public List<CategoryEntity> getLevel1Categorys() {
+        System.out.println("get Level 1 Categories........");
+        long l = System.currentTimeMillis();
+        List<CategoryEntity> categoryEntities =  baseMapper.selectList(new QueryWrapper<CategoryEntity>().eq("parent_cid", 0));
+        System.out.println("消耗时间：" + (System.currentTimeMillis() - l));
+        return categoryEntities;
     }
 
     @Override
     public Map<String, List<Catelog2Vo>> getCatalogJson() {
         //1、查出所有1级分类
-        List<CategoryEntity> levellCategorys = getLevellCategorys();
+        List<CategoryEntity> levellCategorys = getLevel1Categorys();
         //2、封装数据
         Map<String, List<Catelog2Vo>> parent_cid = levellCategorys.stream().collect(Collectors.toMap(k -> k.getCatId().toString(), v -> {
             //1、每一个的一级分类，查到这个一级分类的二级分类

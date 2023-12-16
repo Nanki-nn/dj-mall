@@ -1,10 +1,14 @@
 package com.dj.mall.mallproduct;
 
-import com.dj.mall.product.entity.BrandEntity;
 import com.dj.mall.product.service.BrandService;
 import org.junit.jupiter.api.Test;
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.redis.cache.RedisCacheConfiguration;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
 
 @SpringBootTest
 class MallProductApplicationTests {
@@ -13,15 +17,32 @@ class MallProductApplicationTests {
     @Autowired
     BrandService brandService;
 
+    @Autowired
+    StringRedisTemplate stringRedisTemplate;
+
+    @Autowired
+    RedissonClient redissonClient;
+
     @Test
-    void contextLoads() {
+    public void testStringRedisTemplate() {
 
-        BrandEntity brandEntity = new BrandEntity();
-        brandEntity.setName("华为");
-        brandService.save(brandEntity);
+        ValueOperations<String, String> stringStringValueOperations = stringRedisTemplate.opsForValue();
 
-        System.out.println(brandEntity);
+        stringStringValueOperations.set("1","1");
+
 
     }
+
+    @Test
+    public void testRedisson() {
+        System.out.println(redissonClient);
+    }
+
+
+    @Test
+    public void testSpringCache() {
+
+    }
+
 
 }
