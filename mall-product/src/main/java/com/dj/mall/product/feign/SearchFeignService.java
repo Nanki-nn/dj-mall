@@ -18,7 +18,7 @@ public interface SearchFeignService {
     /**
      * 保存商品信息
      */
-    @PostMapping("//search/save/product")
+    @PostMapping("/search/save/product")
     R productStatusUp(@RequestBody List<SpuUpTo> spuUpTo);
 }
 

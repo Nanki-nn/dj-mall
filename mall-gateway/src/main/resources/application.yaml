@@ -56,3 +56,4 @@ spring:
             # 所以使用路径重写把/api/* 改变成 /renren-fast/*
 server:
   port: 88
+debug: true

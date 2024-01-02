@@ -10,8 +10,6 @@ spring:
     nacos:
       discovery:
         server-addr: 47.97.36.25:8848
-  thymeleaf:
-    cache: false
   # jackson时间格式化
   jackson:
     time-zone: GMT+8

@@ -7,5 +7,7 @@ package com.dj.mall.search.constant;
  */
 public class EsConstant {
     //商品索引
-    public static final String PRODUCT_INDEX="product";
+    public static final String PRODUCT_INDEX = "product";
+    //页大小
+    public static final int SEARCH_PAGE_SIZE = 12;
 }
