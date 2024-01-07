@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: mall-auth
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.97.36.25:8848
+  thymeleaf:
+    cache: false
+  redis:
+    port: 6379
+    host: 47.97.36.25
+    password: 123456
+  session:
+    store-type: redis
+server:
+  port: 8899

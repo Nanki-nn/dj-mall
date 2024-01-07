@@ -16,6 +16,8 @@ import org.springframework.context.annotation.Configuration;
 public class MyRedissonConfig {
     @Bean(destroyMethod = "shutdown")
     public RedissonClient redisson (){
+
+
         // 1、创建配置
         Config config = new Config();
         // Redis url should start with redis:// or rediss://
