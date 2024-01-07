@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: mall-cart
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 47.97.36.25:8848
+  redis:
+    host: 47.97.36.25
+    port: 6379
+    password: 123456
+
+
+server:
+  port: 40000
