@@ -4,9 +4,7 @@ import com.dj.mall.product.service.BrandService;
 import org.junit.jupiter.api.Test;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.redis.cache.RedisCacheConfiguration;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 
@@ -25,6 +23,7 @@ class MallProductApplicationTests {
 
     @Test
     public void testStringRedisTemplate() {
+
 
         ValueOperations<String, String> stringStringValueOperations = stringRedisTemplate.opsForValue();
 

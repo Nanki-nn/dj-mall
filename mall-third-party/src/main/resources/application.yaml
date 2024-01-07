@@ -9,9 +9,11 @@ spring:
       oss:
         endpoint: oss-cn-hangzhou.aliyuncs.com
         bucket: dj-mall
-
+      sms:
+        access-key: LTAI5tGntqeV8aKZMEMvTn6Q
+        secret-key: b0AkVe2PXJzWzulmMnNROdV24xkvuo
+        endpoint: dysmsapi.aliyuncs.com
   application:
     name: mall-third-party
-
 server:
   port: 30000
