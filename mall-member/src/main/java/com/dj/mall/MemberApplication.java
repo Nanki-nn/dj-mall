@@ -8,6 +8,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 /**
  * @author jn
  */
+
 @EnableFeignClients(basePackages = "com.dj.mall.member.feign")
 @EnableDiscoveryClient
 @SpringBootApplication
