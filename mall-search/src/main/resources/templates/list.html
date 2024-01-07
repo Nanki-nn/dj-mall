@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="search/font/iconfont.css">
     <!--<script src="search/./js/jquery-3.2.1.min.js"></script>-->
     <script src="search/js/jquery-1.12.4.js"></script>
-    <title>Document</title>
+    <title>商品检索</title>
 </head>
 <body>
 <!--头部-->
@@ -1186,7 +1186,7 @@
                                 <a href="search/#">关注</a>
                             </div>
                             <p class="da">
-                                <a href="search/#">
+                                <a th:href="|http://localhost:7004/${product.skuId}.html|">
                                     <img th:src="${product.skuImg}" class="dim">
                                 </a>
                             </p>

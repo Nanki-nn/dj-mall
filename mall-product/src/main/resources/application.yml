@@ -42,6 +42,13 @@ feign:
       default:
         connectTimeout: 400000
         readTimeout: 400000
+
+mall:
+  thread:
+    core-size: 20
+    max-size: 200
+    keep-alive-time: 10
+
 server:
   port: 7004
 
