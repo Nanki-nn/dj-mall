@@ -163,13 +163,13 @@ public class SkuInfoServiceImpl extends ServiceImpl<SkuInfoDao, SkuInfoEntity> i
         }, threadPoolExecutor);
 
         CompletableFuture<Void> baseAttrFuture = infoFuture.thenAcceptAsync(res -> {
-            // 5.获取spu的规格参数信息
+            // 5.获取spu的规格参数信息 groupName \attrName\attrValue
             List<SpuItemAttrGroupVo> attrGroupVos = attrGroupService.getAttrGroupWithAttrsBySpuId(res.getSpuId(), res.getCatalogId());
             skuItemVo.setGroupAttrs(attrGroupVos);
         }, threadPoolExecutor);
 
         CompletableFuture<Void> imageFuture = CompletableFuture.runAsync(() -> {
-            // 2.获取sku的图片信息 pms_sku_images groupName \attrName\attrValue
+            // 2.获取sku的图片信息 pms_sku_images
             List<SkuImagesEntity> images = skuImagesService.getImagesBySkuId(skuId);
             skuItemVo.setImages(images);
         }, threadPoolExecutor);

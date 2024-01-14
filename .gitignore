@@ -21,3 +21,6 @@ buildNumber.properties
 **/.gitignore
 /package.json
 /package-lock.json
+/mall-gateway/mall-gateway.iml
+/mall-cart/mall-cart.iml
+/mall-cart/HELP.md

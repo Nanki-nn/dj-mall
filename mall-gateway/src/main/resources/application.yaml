@@ -19,6 +19,14 @@ spring:
           filters:
             - RewritePath=/api/(?<segment>.*),/$\{segment}
 
+        # 商品服务
+        - id: cart_route
+          uri: lb://mall-cart
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - RewritePath=/api/(?<segment>.*),/$\{segment}
+
         # 认证服务
         - id: auth_route
           uri: lb://mall-auth
@@ -26,6 +34,7 @@ spring:
             - Path=/api/auth/**
           filters:
             - RewritePath=/api/(?<segment>.*),/$\{segment}
+
         # 会员服务
         - id: member_route
           uri: lb://mall-member
@@ -63,4 +72,4 @@ spring:
             # 所以使用路径重写把/api/* 改变成 /renren-fast/*
 server:
   port: 88
-debug: true
+#debug: true
